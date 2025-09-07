@@ -1,0 +1,894 @@
+{
+  "summary": {
+    "title": "CashCalc Threat Model",
+    "owner": "Security Team",
+    "description": "Threat model for CashCalc architecture",
+    "id": "8fd83244-ac16-4d08-9e90-e1924e0804a6"
+  },
+  "detail": {
+    "diagrams": [
+      {
+        "title": "CashCalc DFD",
+        "id": "8f120a44-0187-49f5-bf2c-e5c5c517ddab",
+        "diagramType": "DFD",
+        "diagramJson": {
+          "cells": [
+            {
+              "id": "976a0aa4-5dc4-4780-93a6-7e8300b9b052",
+              "type": "tm.Actor",
+              "position": {
+                "x": 100,
+                "y": 100
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "user"
+                }
+              },
+              "name": "user",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-spoofing",
+                  "status": "Open",
+                  "title": "Spoofing Identity",
+                  "type": "Spoofing",
+                  "description": "An attacker might spoof the identity of the actor.",
+                  "mitigation": "Use strong authentication.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                }
+              ]
+            },
+            {
+              "id": "41b6121e-ac43-4b2e-9e1e-f2a3786e0ece",
+              "type": "tm.Process",
+              "position": {
+                "x": 300,
+                "y": 100
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "Cashcalc website"
+                }
+              },
+              "name": "Cashcalc website",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-tampering",
+                  "status": "Open",
+                  "title": "Tampering with Process",
+                  "type": "Tampering",
+                  "description": "An attacker might tamper with process logic.",
+                  "mitigation": "Validate input and ensure secure design.",
+                  "owner": "Security Team",
+                  "severity": "Medium"
+                },
+                {
+                  "id": "threat-dos",
+                  "status": "Open",
+                  "title": "Denial of Service",
+                  "type": "Denial of Service",
+                  "description": "The process could be overwhelmed by traffic.",
+                  "mitigation": "Apply rate limiting and resource management.",
+                  "owner": "DevOps Team",
+                  "severity": "Medium"
+                }
+              ]
+            },
+            {
+              "id": "6b8c4647-1e0e-4446-8591-2f8d29750ecf",
+              "type": "tm.Actor",
+              "position": {
+                "x": 500,
+                "y": 100
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "3rd part Applications"
+                }
+              },
+              "name": "3rd part Applications",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-spoofing",
+                  "status": "Open",
+                  "title": "Spoofing Identity",
+                  "type": "Spoofing",
+                  "description": "An attacker might spoof the identity of the actor.",
+                  "mitigation": "Use strong authentication.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                }
+              ]
+            },
+            {
+              "id": "f8481154-ec16-459b-9b68-bb9c5944c107",
+              "type": "tm.Process",
+              "position": {
+                "x": 700,
+                "y": 100
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "Cloudflare"
+                }
+              },
+              "name": "Cloudflare",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-tampering",
+                  "status": "Open",
+                  "title": "Tampering with Process",
+                  "type": "Tampering",
+                  "description": "An attacker might tamper with process logic.",
+                  "mitigation": "Validate input and ensure secure design.",
+                  "owner": "Security Team",
+                  "severity": "Medium"
+                },
+                {
+                  "id": "threat-dos",
+                  "status": "Open",
+                  "title": "Denial of Service",
+                  "type": "Denial of Service",
+                  "description": "The process could be overwhelmed by traffic.",
+                  "mitigation": "Apply rate limiting and resource management.",
+                  "owner": "DevOps Team",
+                  "severity": "Medium"
+                }
+              ]
+            },
+            {
+              "id": "dbfe067e-2523-4523-a1f4-282ce2e35f43",
+              "type": "tm.Process",
+              "position": {
+                "x": 900,
+                "y": 100
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "Cashcalc App"
+                }
+              },
+              "name": "Cashcalc App",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-tampering",
+                  "status": "Open",
+                  "title": "Tampering with Process",
+                  "type": "Tampering",
+                  "description": "An attacker might tamper with process logic.",
+                  "mitigation": "Validate input and ensure secure design.",
+                  "owner": "Security Team",
+                  "severity": "Medium"
+                },
+                {
+                  "id": "threat-dos",
+                  "status": "Open",
+                  "title": "Denial of Service",
+                  "type": "Denial of Service",
+                  "description": "The process could be overwhelmed by traffic.",
+                  "mitigation": "Apply rate limiting and resource management.",
+                  "owner": "DevOps Team",
+                  "severity": "Medium"
+                }
+              ]
+            },
+            {
+              "id": "5810c557-9e48-4d0a-9e62-7992528c9ec8",
+              "type": "tm.Actor",
+              "position": {
+                "x": 100,
+                "y": 220
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "Development"
+                }
+              },
+              "name": "Development",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-spoofing",
+                  "status": "Open",
+                  "title": "Spoofing Identity",
+                  "type": "Spoofing",
+                  "description": "An attacker might spoof the identity of the actor.",
+                  "mitigation": "Use strong authentication.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                }
+              ]
+            },
+            {
+              "id": "9160456e-de5e-4158-b4c3-5d583351fac4",
+              "type": "tm.Process",
+              "position": {
+                "x": 300,
+                "y": 220
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "Repository"
+                }
+              },
+              "name": "Repository",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-tampering",
+                  "status": "Open",
+                  "title": "Tampering with Process",
+                  "type": "Tampering",
+                  "description": "An attacker might tamper with process logic.",
+                  "mitigation": "Validate input and ensure secure design.",
+                  "owner": "Security Team",
+                  "severity": "Medium"
+                },
+                {
+                  "id": "threat-dos",
+                  "status": "Open",
+                  "title": "Denial of Service",
+                  "type": "Denial of Service",
+                  "description": "The process could be overwhelmed by traffic.",
+                  "mitigation": "Apply rate limiting and resource management.",
+                  "owner": "DevOps Team",
+                  "severity": "Medium"
+                }
+              ]
+            },
+            {
+              "id": "63c44e27-cb99-4b2c-90cf-de8d4ef635fb",
+              "type": "tm.Process",
+              "position": {
+                "x": 500,
+                "y": 220
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "CL/CD"
+                }
+              },
+              "name": "CL/CD",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-tampering",
+                  "status": "Open",
+                  "title": "Tampering with Process",
+                  "type": "Tampering",
+                  "description": "An attacker might tamper with process logic.",
+                  "mitigation": "Validate input and ensure secure design.",
+                  "owner": "Security Team",
+                  "severity": "Medium"
+                },
+                {
+                  "id": "threat-dos",
+                  "status": "Open",
+                  "title": "Denial of Service",
+                  "type": "Denial of Service",
+                  "description": "The process could be overwhelmed by traffic.",
+                  "mitigation": "Apply rate limiting and resource management.",
+                  "owner": "DevOps Team",
+                  "severity": "Medium"
+                }
+              ]
+            },
+            {
+              "id": "11d8bbd8-9bb8-44d0-9cd9-e0789bbaa849",
+              "type": "tm.Store",
+              "position": {
+                "x": 700,
+                "y": 220
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "Container Registry"
+                }
+              },
+              "name": "Container Registry",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-disclosure",
+                  "status": "Open",
+                  "title": "Information Disclosure",
+                  "type": "Information Disclosure",
+                  "description": "Sensitive data could be exposed.",
+                  "mitigation": "Encrypt data at rest and limit access.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                },
+                {
+                  "id": "threat-elevation",
+                  "status": "Open",
+                  "title": "Elevation of Privilege",
+                  "type": "Elevation of Privilege",
+                  "description": "An attacker could gain elevated access.",
+                  "mitigation": "Apply strict access controls.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                }
+              ]
+            },
+            {
+              "id": "561d6180-037f-4ae8-a59b-78d6fa22e41e",
+              "type": "tm.Store",
+              "position": {
+                "x": 900,
+                "y": 220
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "Session and Queue store"
+                }
+              },
+              "name": "Session and Queue store",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-disclosure",
+                  "status": "Open",
+                  "title": "Information Disclosure",
+                  "type": "Information Disclosure",
+                  "description": "Sensitive data could be exposed.",
+                  "mitigation": "Encrypt data at rest and limit access.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                },
+                {
+                  "id": "threat-elevation",
+                  "status": "Open",
+                  "title": "Elevation of Privilege",
+                  "type": "Elevation of Privilege",
+                  "description": "An attacker could gain elevated access.",
+                  "mitigation": "Apply strict access controls.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                }
+              ]
+            },
+            {
+              "id": "14a96bac-60ca-45d4-b925-3773997bc567",
+              "type": "tm.Store",
+              "position": {
+                "x": 100,
+                "y": 340
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "Storage"
+                }
+              },
+              "name": "Storage",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-disclosure",
+                  "status": "Open",
+                  "title": "Information Disclosure",
+                  "type": "Information Disclosure",
+                  "description": "Sensitive data could be exposed.",
+                  "mitigation": "Encrypt data at rest and limit access.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                },
+                {
+                  "id": "threat-elevation",
+                  "status": "Open",
+                  "title": "Elevation of Privilege",
+                  "type": "Elevation of Privilege",
+                  "description": "An attacker could gain elevated access.",
+                  "mitigation": "Apply strict access controls.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                }
+              ]
+            },
+            {
+              "id": "4b3f909b-e7cf-4d9a-8f0f-21eee4c74dd9",
+              "type": "tm.Store",
+              "position": {
+                "x": 300,
+                "y": 340
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "Cashcalc store"
+                }
+              },
+              "name": "Cashcalc store",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-disclosure",
+                  "status": "Open",
+                  "title": "Information Disclosure",
+                  "type": "Information Disclosure",
+                  "description": "Sensitive data could be exposed.",
+                  "mitigation": "Encrypt data at rest and limit access.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                },
+                {
+                  "id": "threat-elevation",
+                  "status": "Open",
+                  "title": "Elevation of Privilege",
+                  "type": "Elevation of Privilege",
+                  "description": "An attacker could gain elevated access.",
+                  "mitigation": "Apply strict access controls.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                }
+              ]
+            },
+            {
+              "id": "2760d75d-3a04-41e1-8bf5-3a92a3b2dc68",
+              "type": "tm.Store",
+              "position": {
+                "x": 500,
+                "y": 340
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "secrets"
+                }
+              },
+              "name": "secrets",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-disclosure",
+                  "status": "Open",
+                  "title": "Information Disclosure",
+                  "type": "Information Disclosure",
+                  "description": "Sensitive data could be exposed.",
+                  "mitigation": "Encrypt data at rest and limit access.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                },
+                {
+                  "id": "threat-elevation",
+                  "status": "Open",
+                  "title": "Elevation of Privilege",
+                  "type": "Elevation of Privilege",
+                  "description": "An attacker could gain elevated access.",
+                  "mitigation": "Apply strict access controls.",
+                  "owner": "Security Team",
+                  "severity": "High"
+                }
+              ]
+            },
+            {
+              "id": "48432446-fe8c-4b10-84b6-f02d59849d5c",
+              "type": "tm.Process",
+              "position": {
+                "x": 700,
+                "y": 340
+              },
+              "size": {
+                "width": 100,
+                "height": 60
+              },
+              "z": 1,
+              "attrs": {
+                "text": {
+                  "text": "worker"
+                }
+              },
+              "name": "worker",
+              "outOfScope": false,
+              "threats": [
+                {
+                  "id": "threat-tampering",
+                  "status": "Open",
+                  "title": "Tampering with Process",
+                  "type": "Tampering",
+                  "description": "An attacker might tamper with process logic.",
+                  "mitigation": "Validate input and ensure secure design.",
+                  "owner": "Security Team",
+                  "severity": "Medium"
+                },
+                {
+                  "id": "threat-dos",
+                  "status": "Open",
+                  "title": "Denial of Service",
+                  "type": "Denial of Service",
+                  "description": "The process could be overwhelmed by traffic.",
+                  "mitigation": "Apply rate limiting and resource management.",
+                  "owner": "DevOps Team",
+                  "severity": "Medium"
+                }
+              ]
+            },
+            {
+              "id": "6a988394-eb08-4766-a016-fa10bbfa1755",
+              "type": "tm.Flow",
+              "source": {
+                "id": "976a0aa4-5dc4-4780-93a6-7e8300b9b052"
+              },
+              "target": {
+                "id": "41b6121e-ac43-4b2e-9e1e-f2a3786e0ece"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "user to Cashcalc website"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "2f4dad9e-d2c2-4253-8b3d-1445d4e01325",
+              "type": "tm.Flow",
+              "source": {
+                "id": "41b6121e-ac43-4b2e-9e1e-f2a3786e0ece"
+              },
+              "target": {
+                "id": "f8481154-ec16-459b-9b68-bb9c5944c107"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "Cashcalc website to Cloudflare"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "2bf36f76-0ade-412f-8739-9680deb262e9",
+              "type": "tm.Flow",
+              "source": {
+                "id": "6b8c4647-1e0e-4446-8591-2f8d29750ecf"
+              },
+              "target": {
+                "id": "f8481154-ec16-459b-9b68-bb9c5944c107"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "3rd part Applications to Cloudflare"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b52819cb-5b41-4b13-b4e4-d61f0eea2e6a",
+              "type": "tm.Flow",
+              "source": {
+                "id": "f8481154-ec16-459b-9b68-bb9c5944c107"
+              },
+              "target": {
+                "id": "dbfe067e-2523-4523-a1f4-282ce2e35f43"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "Cloudflare to Cashcalc App"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "244fb145-4019-4448-a127-ebcb0f0d02c9",
+              "type": "tm.Flow",
+              "source": {
+                "id": "dbfe067e-2523-4523-a1f4-282ce2e35f43"
+              },
+              "target": {
+                "id": "11d8bbd8-9bb8-44d0-9cd9-e0789bbaa849"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "Cashcalc App to Container Registry"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bd1e664f-b1f1-4191-8a4d-b5649f307534",
+              "type": "tm.Flow",
+              "source": {
+                "id": "dbfe067e-2523-4523-a1f4-282ce2e35f43"
+              },
+              "target": {
+                "id": "561d6180-037f-4ae8-a59b-78d6fa22e41e"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "Cashcalc App to Session and Queue store"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b0ade876-d455-47f3-b229-57095abbf911",
+              "type": "tm.Flow",
+              "source": {
+                "id": "dbfe067e-2523-4523-a1f4-282ce2e35f43"
+              },
+              "target": {
+                "id": "14a96bac-60ca-45d4-b925-3773997bc567"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "Cashcalc App to Storage"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "96a8f3fd-efd2-4295-935f-7b1bdbe25cb0",
+              "type": "tm.Flow",
+              "source": {
+                "id": "dbfe067e-2523-4523-a1f4-282ce2e35f43"
+              },
+              "target": {
+                "id": "4b3f909b-e7cf-4d9a-8f0f-21eee4c74dd9"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "Cashcalc App to Cashcalc store"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "5803eb30-a4e1-45fc-beaf-3d1ce0c92a17",
+              "type": "tm.Flow",
+              "source": {
+                "id": "dbfe067e-2523-4523-a1f4-282ce2e35f43"
+              },
+              "target": {
+                "id": "2760d75d-3a04-41e1-8bf5-3a92a3b2dc68"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "Cashcalc App to secrets"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "a7c4b9d3-ad07-4bef-83f8-b94002160df5",
+              "type": "tm.Flow",
+              "source": {
+                "id": "5810c557-9e48-4d0a-9e62-7992528c9ec8"
+              },
+              "target": {
+                "id": "9160456e-de5e-4158-b4c3-5d583351fac4"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "Development to Repository"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "73f9f900-25b4-4cdc-93cc-825424ed7989",
+              "type": "tm.Flow",
+              "source": {
+                "id": "9160456e-de5e-4158-b4c3-5d583351fac4"
+              },
+              "target": {
+                "id": "63c44e27-cb99-4b2c-90cf-de8d4ef635fb"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "Repository to CL/CD"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "3aa941db-5ae9-4fec-bc42-9d4f57833ff0",
+              "type": "tm.Flow",
+              "source": {
+                "id": "63c44e27-cb99-4b2c-90cf-de8d4ef635fb"
+              },
+              "target": {
+                "id": "11d8bbd8-9bb8-44d0-9cd9-e0789bbaa849"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "CL/CD to Container Registry"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "237b66b8-3131-4032-9e00-a55ed7665106",
+              "type": "tm.Flow",
+              "source": {
+                "id": "48432446-fe8c-4b10-84b6-f02d59849d5c"
+              },
+              "target": {
+                "id": "11d8bbd8-9bb8-44d0-9cd9-e0789bbaa849"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "worker to Container Registry"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "09be29f0-4d4e-4f34-a147-78ca70ea3cfa",
+              "type": "tm.Flow",
+              "source": {
+                "id": "48432446-fe8c-4b10-84b6-f02d59849d5c"
+              },
+              "target": {
+                "id": "561d6180-037f-4ae8-a59b-78d6fa22e41e"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "worker to Session and Queue store"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "182a65aa-615e-4c66-9d48-eb87a730f3b3",
+              "type": "tm.Flow",
+              "source": {
+                "id": "48432446-fe8c-4b10-84b6-f02d59849d5c"
+              },
+              "target": {
+                "id": "2760d75d-3a04-41e1-8bf5-3a92a3b2dc68"
+              },
+              "z": 2,
+              "attrs": {},
+              "labels": [
+                {
+                  "attrs": {
+                    "text": {
+                      "text": "worker to secrets"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
